@@ -1,0 +1,112 @@
+/* ================= WAN: панель, режимы, реквизиты ================= */
+.wdeck{
+  position:sticky;top:calc(var(--nav) + 6px);z-index:7;margin-bottom:12px;
+  border:1px solid var(--line2);border-radius:15px;overflow:hidden;
+  background:linear-gradient(168deg,color-mix(in oklab,var(--surface) 96%,transparent),color-mix(in oklab,var(--bg2) 97%,transparent));
+  backdrop-filter:blur(14px);box-shadow:0 14px 34px -26px rgba(0,0,0,.9);
+}
+.wdeck::before{
+  content:"";display:block;height:1px;
+  background:linear-gradient(90deg,transparent,var(--dom),var(--cyan),var(--lime),transparent);opacity:.85;
+}
+.wr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px}
+.wr + .wr{border-top:1px solid color-mix(in oklab,var(--line) 65%,transparent)}
+.wr.sub{background:color-mix(in oklab,var(--bg2) 52%,transparent);padding:8px 12px}
+.wdeck select{width:auto;min-width:calc(150px * var(--fs));height:calc(30px * var(--fs));font-size:calc(12px * var(--fs))}
+.wdeck input[type=text]{height:calc(30px * var(--fs));font-size:calc(12.3px * var(--fs))}
+.wdeck .btn.sm{height:calc(30px * var(--fs))}
+.wsep{width:1px;height:calc(22px * var(--fs));background:var(--line2);flex:0 0 auto}
+
+.wstat{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wstat span{
+  font-family:var(--mono);font-size:calc(10.5px * var(--fs));padding:2px 8px;border-radius:6px;
+  border:1px solid var(--line);color:var(--txt3);background:var(--bg2);white-space:nowrap;
+}
+.wstat span b{color:var(--txt)}
+.wstat span.ok{border-color:color-mix(in oklab,var(--lime) 55%,transparent);color:var(--lime)}
+.wstat span.ok b{color:var(--lime)}
+.wstat span.warn{border-color:color-mix(in oklab,var(--amber) 55%,transparent);color:var(--amber)}
+.wstat span.warn b{color:var(--amber)}
+.wstat span.bad{border-color:color-mix(in oklab,var(--red) 55%,transparent);color:var(--red)}
+.wstat span.bad b{color:var(--red)}
+
+/* ---------- эффективный интерфейс ---------- */
+.weff{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:13px;
+  background:linear-gradient(150deg,color-mix(in oklab,var(--dom) 20%,var(--bg2)),var(--bg2));
+  border:1px solid var(--line2);margin-bottom:12px;
+}
+.weff .lb{font-size:calc(9.5px * var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--txt3)}
+.weff .big{font-family:var(--mono);font-size:calc(19px * var(--fs));font-weight:700;color:var(--cyan);letter-spacing:-.5px;line-height:1.1}
+.weff .chain{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--txt2)}
+.weff .chain i{color:var(--txt4);font-style:normal}
+.weff .chain b{color:var(--warm);font-weight:600}
+
+/* ---------- выбор режима ---------- */
+.wmodes{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+.wmode{
+  display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-radius:12px;cursor:pointer;
+  background:var(--bg2);border:1px solid var(--line);transition:.15s;position:relative;overflow:hidden;
+}
+.wmode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--wc,var(--cyan));opacity:.7}
+.wmode:hover{border-color:var(--line3);transform:translateY(-1px)}
+.wmode.on{
+  border-color:color-mix(in oklab,var(--wc,var(--cyan)) 55%,transparent);
+  background:color-mix(in oklab,var(--wc,var(--cyan)) 10%,var(--bg2));
+  box-shadow:0 8px 22px -14px color-mix(in oklab,var(--wc,var(--cyan)) 80%,transparent);
+}
+.wmode b{font-size:calc(12.8px * var(--fs));color:var(--txt);display:flex;align-items:center;gap:7px}
+.wmode b em{
+  font-style:normal;font-family:var(--mono);font-size:calc(9px * var(--fs));font-weight:700;
+  padding:1px 5px;border-radius:4px;margin-left:auto;
+  border:1px solid color-mix(in oklab,var(--wc,var(--cyan)) 45%,transparent);color:var(--wc,var(--cyan));
+}
+.wmode p{font-size:calc(10.8px * var(--fs));color:var(--txt2);line-height:1.45}
+
+/* ---------- MAC ---------- */
+.wmac{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 13px;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--line2);
+}
+.wmac .cur{font-family:var(--mono);font-size:calc(15px * var(--fs));font-weight:700;color:var(--macink);letter-spacing:.04em}
+.wmac .lb{font-size:calc(9.5px * var(--fs));letter-spacing:.13em;text-transform:uppercase;color:var(--txt3)}
+.wmac.warn{border-color:color-mix(in oklab,var(--amber) 45%,var(--line2));background:color-mix(in oklab,var(--amber) 7%,var(--bg2))}
+
+/* ---------- реквизиты ---------- */
+.wcred{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
+.wnote{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;
+  border:1px solid color-mix(in oklab,var(--amber) 42%,var(--line));
+  background:color-mix(in oklab,var(--amber) 7%,var(--bg2));font-size:calc(11.6px * var(--fs));
+}
+.wnote.info{border-color:color-mix(in oklab,var(--cyan) 40%,var(--line));background:color-mix(in oklab,var(--cyan) 7%,var(--bg2))}
+.wnote .vi{
+  width:calc(18px * var(--fs));height:calc(18px * var(--fs));border-radius:5px;flex-shrink:0;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(11px * var(--fs));
+  background:var(--amber);color:#1A0B02;
+}
+.wnote.info .vi{background:var(--cyan);color:#04141A}
+.wnote b{display:block;color:var(--txt);margin-bottom:2px}
+.wnote p{color:var(--txt2);line-height:1.5}
+
+/* ---------- чек-лист с нуля ---------- */
+.wboot{display:flex;flex-direction:column;gap:7px}
+.wboot .it{
+  display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--line);font-size:calc(11.6px * var(--fs));
+}
+.wboot .it .m{
+  width:calc(18px * var(--fs));height:calc(18px * var(--fs));border-radius:5px;flex-shrink:0;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(10.5px * var(--fs));
+}
+.wboot .it.auto .m{background:color-mix(in oklab,var(--lime) 22%,transparent);border:1px solid color-mix(in oklab,var(--lime) 50%,transparent);color:var(--lime)}
+.wboot .it.hand .m{background:color-mix(in oklab,var(--amber) 22%,transparent);border:1px solid color-mix(in oklab,var(--amber) 50%,transparent);color:var(--amber)}
+.wboot .it b{display:block;color:var(--txt);margin-bottom:2px}
+.wboot .it p{color:var(--txt2);line-height:1.5}
+
+@media(max-width:1080px){ .wdeck{position:static} }
+@media(max-width:720px){
+  .wdeck select{min-width:calc(126px * var(--fs));flex:1}
+  .weff .big{font-size:calc(16px * var(--fs))}
+  .wmodes{grid-template-columns:1fr}
+}

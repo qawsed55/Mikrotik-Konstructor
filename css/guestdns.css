@@ -1,0 +1,50 @@
+/* ================= Гостевой DNS: карточка на вкладке Pi-hole ================= */
+.gdcard{border-color:color-mix(in oklab,var(--amber) 30%,var(--line))}
+.gdcard::before{
+  background:linear-gradient(90deg,transparent,var(--amber),var(--red),transparent)!important;opacity:.85;
+}
+.gdwhy{
+  display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;margin-bottom:14px;
+  border:1px solid color-mix(in oklab,var(--amber) 42%,var(--line));
+  background:color-mix(in oklab,var(--amber) 8%,var(--bg2));font-size:calc(11.8px * var(--fs));
+}
+.gdwhy .vi{
+  width:calc(19px * var(--fs));height:calc(19px * var(--fs));border-radius:6px;flex-shrink:0;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(11px * var(--fs));
+  background:var(--amber);color:#1A0B02;
+}
+.gdwhy b{display:block;color:var(--txt);font-size:calc(12.4px * var(--fs));margin-bottom:3px}
+.gdwhy p{color:var(--txt2);line-height:1.6}
+.gdwhy code{font-family:var(--mono);font-size:calc(10.8px * var(--fs));color:var(--warm)}
+
+.gdpath{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.gdhop{
+  display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;
+  background:var(--bg2);border:1px solid var(--line);font-size:calc(11.4px * var(--fs));
+}
+.gdhop .n{
+  width:calc(20px * var(--fs));height:calc(20px * var(--fs));border-radius:6px;flex-shrink:0;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(10.5px * var(--fs));
+  background:linear-gradient(140deg,var(--dom),var(--cyan));color:#04141A;
+}
+.gdhop .t{flex:1;min-width:0;color:var(--txt2);line-height:1.5}
+.gdhop .t b{color:var(--txt)}
+.gdhop .a{font-family:var(--mono);font-size:calc(10.4px * var(--fs));color:var(--warm);flex-shrink:0}
+
+.gdident{display:flex;gap:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg2)}
+.gdident button{
+  border:0;background:transparent;color:var(--txt3);cursor:pointer;padding:5px 11px;
+  font-family:var(--mono);font-size:calc(10.6px * var(--fs));transition:.13s;
+}
+.gdident button:hover{color:var(--txt);background:var(--surface2)}
+.gdident button.on{background:linear-gradient(135deg,var(--dom),var(--cyan));color:#04141A;font-weight:700}
+
+.gdmac{
+  font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--macink);
+  background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:5px 9px;
+}
+.gdlimit{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.gdlimit .it{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gdlimit .it b{display:block;font-family:var(--mono);font-size:calc(17px * var(--fs));color:var(--amber);line-height:1.1}
+.gdlimit .it span{display:block;font-size:calc(10.2px * var(--fs));color:var(--txt3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.gdlimit .it small{display:block;font-size:calc(10.6px * var(--fs));color:var(--txt2);margin-top:5px;line-height:1.45}

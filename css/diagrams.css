@@ -1,0 +1,180 @@
+/* ================= ХОЛСТ СХЕМ ================= */
+.dgcard{overflow:visible}
+.dgbar{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  background:color-mix(in oklab,var(--bg2) 78%,transparent);
+  backdrop-filter:blur(10px);position:sticky;top:0;z-index:4;
+}
+.dgbar select{width:auto;min-width:190px}
+.dgsep{width:1px;height:22px;background:var(--line2);flex-shrink:0}
+
+.dgzoom{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--bg2)}
+.dgzoom button{
+  width:30px;border:0;background:var(--surface2);color:var(--cyan);
+  font-family:var(--mono);font-size:15px;cursor:pointer;transition:.14s;
+}
+.dgzoom button:hover{background:var(--dom);color:#fff}
+.dgzoom button:active{transform:scale(.92)}
+.dgzoom .val{
+  min-width:66px;display:grid;place-items:center;font-family:var(--mono);
+  font-size:11.5px;color:var(--txt);border-left:1px solid var(--line);border-right:1px solid var(--line);cursor:pointer;
+}
+.dgzoom .val:hover{color:var(--cyan)}
+
+.dgbody{display:grid;grid-template-columns:minmax(0,1fr)}
+.dgbody.withsrc{grid-template-columns:minmax(0,1fr) 336px}
+
+.dgstage{
+  position:relative;overflow:hidden;height:var(--dgh,640px);
+  touch-action:none;cursor:grab;user-select:none;
+  background:radial-gradient(120% 100% at 50% 0%,color-mix(in oklab,var(--dom) 16%,var(--bg2)),var(--bg2) 72%);
+}
+.dgstage.grabbing{cursor:grabbing}
+
+/* Сетка живёт на псевдоэлементе и управляется переменными с холста.
+   Никаких inline background-size — отсюда и была ошибка парсинга. */
+.dgstage.grid::before{
+  content:"";position:absolute;inset:-4px;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(0deg,color-mix(in oklab,var(--line2) 60%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in oklab,var(--line2) 60%,transparent) 1px,transparent 1px);
+  background-size:var(--dgcell,40px) var(--dgcell,40px);
+  background-position:var(--dgx,0px) var(--dgy,0px);
+  opacity:.45;
+}
+.dgstage.expanded{
+  position:fixed;inset:10px;z-index:95;height:auto!important;
+  border:1px solid var(--line3);border-radius:16px;
+  box-shadow:0 0 0 100vmax var(--scrim),0 40px 100px -30px #000;
+}
+.dgcanvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:1}
+.dgcanvas svg{display:block;max-width:none!important;overflow:visible}
+
+.dgstate{position:absolute;inset:0;display:grid;place-items:center;padding:26px;text-align:center;z-index:2}
+.dgstate .in{max-width:660px}
+.dgspin{
+  width:34px;height:34px;margin:0 auto 12px;border-radius:50%;
+  border:2px solid var(--line2);border-top-color:var(--cyan);animation:dgspin .8s linear infinite;
+}
+@keyframes dgspin{to{transform:rotate(360deg)}}
+.dgstate pre{
+  text-align:left;font-family:var(--mono);font-size:11px;color:var(--txt2);
+  white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);
+  border-radius:9px;padding:12px;margin-top:12px;max-height:240px;overflow:auto;
+}
+
+.dghud{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:3}
+.dghud span{
+  background:color-mix(in oklab,var(--overlay) 82%,transparent);
+  border:1px solid var(--line2);border-radius:7px;padding:3px 8px;
+  font-family:var(--mono);font-size:10.5px;color:var(--txt2);backdrop-filter:blur(8px);
+}
+.dghud b{color:var(--cyan)}
+
+.dghint{
+  position:absolute;left:50%;top:14px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;padding:7px 13px;border-radius:20px;
+  background:color-mix(in oklab,var(--overlay) 88%,transparent);
+  border:1px solid var(--line3);font-size:11.5px;color:var(--txt2);
+  backdrop-filter:blur(8px);z-index:3;transition:opacity .45s,transform .45s;pointer-events:none;
+}
+.dghint.off{opacity:0;transform:translateX(-50%) translateY(-10px)}
+.dghint kbd{
+  font-family:var(--mono);font-size:10px;background:var(--surface2);
+  border:1px solid var(--line2);border-radius:4px;padding:1px 5px;color:var(--cyan);
+}
+
+.dgmini{
+  position:absolute;right:12px;bottom:12px;width:196px;height:132px;
+  border:1px solid var(--line2);border-radius:10px;overflow:hidden;cursor:crosshair;z-index:3;
+  background:color-mix(in oklab,var(--bg) 80%,transparent);
+  box-shadow:0 12px 30px -14px #000;backdrop-filter:blur(8px);
+}
+.dgmini img{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;opacity:.9}
+.dgmini .lbl{
+  position:absolute;left:6px;top:5px;font-family:var(--mono);font-size:9px;
+  color:var(--txt4);letter-spacing:.1em;pointer-events:none;
+}
+.dgvport{
+  position:absolute;border:1.5px solid var(--cyan);border-radius:3px;pointer-events:none;
+  background:color-mix(in oklab,var(--cyan) 13%,transparent);
+  box-shadow:0 0 14px -2px color-mix(in oklab,var(--cyan) 70%,transparent);
+}
+
+.dgfloat{
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);
+  display:none;gap:7px;align-items:center;padding:7px 10px;border-radius:12px;
+  background:color-mix(in oklab,var(--overlay) 92%,transparent);
+  border:1px solid var(--line3);backdrop-filter:blur(10px);z-index:6;
+  box-shadow:0 16px 40px -18px #000;
+}
+.dgstage.expanded .dgfloat{display:flex}
+.dgstage.expanded .dghint{display:none}
+
+.dgsrc{
+  border-left:1px solid var(--line);background:var(--bg2);
+  display:flex;flex-direction:column;height:var(--dgh,640px);
+}
+.dgsrc-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dgsrc-h b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
+.dgsrc pre{flex:1;overflow:auto;margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.4px;line-height:1.6;white-space:pre}
+.m-com{color:var(--txt4);font-style:italic}
+.m-kw{color:var(--mag);font-weight:600}
+.m-str{color:var(--lime)}
+.m-ar{color:var(--amber);font-weight:700}
+.m-id{color:var(--cyan)}
+.m-num{color:var(--warm)}
+
+.dgchips{display:flex;gap:7px;flex-wrap:wrap}
+.dgchip{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;
+  border:1px solid var(--line2);background:var(--surface2);color:var(--txt2);
+  font-size:12px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.dgchip:hover{border-color:var(--cyan);color:var(--txt);transform:translateY(-1px)}
+.dgchip.on{
+  background:linear-gradient(135deg,var(--dom),var(--cyan));color:#04141A;border-color:transparent;
+  box-shadow:0 8px 20px -10px color-mix(in oklab,var(--cyan) 80%,transparent);
+}
+.dgchip svg{width:14px;height:14px}
+
+.dgcolors{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.dgcolor{display:flex;flex-direction:column;gap:4px}
+.dgcolor label{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em}
+.dgcolor input[type=color]{
+  -webkit-appearance:none;appearance:none;width:100%;height:30px;padding:0;
+  border:1px solid var(--line2);border-radius:8px;background:var(--bg2);cursor:pointer;
+}
+.dgcolor input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.dgcolor input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
+.dgcolor input[type=color]::-moz-color-swatch{border:0;border-radius:5px}
+.dgcolor input[type=color]:hover{border-color:var(--cyan)}
+
+.dgread{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.dgread .it{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px 13px}
+.dgread .it b{display:block;font-size:12.5px;color:var(--txt);margin-bottom:5px}
+.dgread .it p{font-size:11.5px;color:var(--txt2);line-height:1.55}
+.dgkey{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--txt2);padding:3px 0}
+.dgkey svg{width:30px;height:10px;flex-shrink:0}
+.dgrail .ctl-l label{font-size:11px}
+.dgbadge{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  padding:2px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--txt3);
+}
+.dgli{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.dgli div{font-family:var(--mono);font-size:10.5px;color:var(--txt3);display:flex;gap:7px}
+.dgli b{color:var(--lime);font-weight:700}
+.dgli i{color:var(--red);font-style:normal;font-weight:700}
+
+@media(max-width:1080px){
+  .dgbody.withsrc{grid-template-columns:minmax(0,1fr)}
+  .dgsrc{height:280px;border-left:0;border-top:1px solid var(--line)}
+  .dgbar{position:static}
+}
+@media(max-width:720px){
+  .dgmini{display:none}
+  .dgstage{height:var(--dghm,440px)}
+  .dgbar select{min-width:140px;flex:1}
+  .dghud span:nth-child(n+3){display:none}
+}

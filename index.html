@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoConf · конфигуратор сети MikroTik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/diagrams.css">
+<link rel="stylesheet" href="css/lists.css">
+<link rel="stylesheet" href="css/security.css">
+<link rel="stylesheet" href="css/devices.css">
+<link rel="stylesheet" href="css/tips.css">
+<link rel="stylesheet" href="css/pihole.css">
+<link rel="stylesheet" href="css/guests.css">
+<link rel="stylesheet" href="css/wan.css">
+<link rel="stylesheet" href="css/export.css">
+<link rel="stylesheet" href="css/fontscale.css">
+<link rel="stylesheet" href="css/tuning.css">
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-mesh"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vig"></div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#04141A" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 3v5M5 21v-5M19 21v-5M12 8a4 4 0 0 1 4 4M12 8a4 4 0 0 0-4 4"/>
+        <circle cx="12" cy="3" r="1.6" fill="#04141A"/>
+        <circle cx="5" cy="21" r="1.6" fill="#04141A"/>
+        <circle cx="19" cy="21" r="1.6" fill="#04141A"/>
+      </svg>
+    </div>
+    <div class="brand-tx"><b>GeoConf</b><span>MikroTik configurator</span></div>
+  </div>
+
+  <input class="pname" id="pname" title="Название проекта">
+  <div class="top-sp"></div>
+
+  <div class="saved" id="saved"><i></i><span>сохранено</span></div>
+
+  <button class="btn g ic" id="bUndo" title="Отменить (Ctrl+Z)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/>
+    </svg>
+  </button>
+
+  <button class="btn g ic" id="bSound" title="Звук интерфейса">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6"/>
+    </svg>
+  </button>
+
+  <button class="btn g" id="bOpen" title="Открыть, сбросить или загрузить демо">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M3 7h5l2 2h11v10H3z"/>
+    </svg>
+    <span class="hide-s">Проект</span>
+  </button>
+
+  <button class="btn p" id="bSave">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M19 21H5V3h11l3 3z"/><path d="M8 3v6h7"/>
+    </svg>
+    <span class="hide-s">Сохранить</span>
+  </button>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="shell">
+  <div class="view" id="view"></div>
+  <aside class="rail" id="rail"></aside>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="modal" id="modal"><div class="modal-in" id="modalIn"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="booterr" id="bootErr"></div>
+<input type="file" id="fileIn" accept=".json,.txt" style="display:none">
+
+<script src="js/fontscale.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/model.js"></script>
+<script src="js/store.js"></script>
+<script src="js/derive.js"></script>
+<script src="js/data.js"></script>
+<script src="js/generators.js"></script>
+<script src="js/security.js"></script>
+<script src="js/topology.js"></script>
+<script src="js/mermaid.js"></script>
+<script src="js/mermaid.js"></script>
+<script src="js/tips.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pihole.js"></script>
+<script src="js/pihole-docs.js"></script>
+<script src="js/guests.js"></script>
+<script src="js/wan.js"></script>
+<script src="js/manual.js"></script>
+<script src="js/export-catalog.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/network.js"></script>
+<script src="js/views/wan.js"></script>
+<script src="js/views/devices.js"></script>
+<script src="js/views/wifi.js"></script>
+<script src="js/views/lists.js"></script>
+<script src="js/views/vpn.js"></script>
+<script src="js/views/qos.js"></script>
+<script src="js/views/access.js"></script>
+<script src="js/views/diagrams.js"></script>
+<script src="js/views/security.js"></script>
+<script src="js/views/pihole.js"></script>
+<script src="js/views/guests.js"></script>
+<script src="js/views/export.js"></script>
+<script src="js/views/docs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

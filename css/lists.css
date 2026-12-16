@@ -1,0 +1,189 @@
+/* ================= ПАНЕЛЬ УПРАВЛЕНИЯ СПИСКАМИ ================= */
+.lsdeck{
+  position:sticky;top:calc(var(--nav) + 6px);z-index:6;
+  border:1px solid var(--line2);border-radius:var(--r3);
+  background:linear-gradient(168deg,color-mix(in oklab,var(--surface) 94%,transparent),color-mix(in oklab,var(--bg2) 96%,transparent));
+  backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  margin-bottom:14px;overflow:hidden;
+}
+.lsdeck::before{
+  content:"";display:block;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--mag),transparent);opacity:.7;
+}
+.lsr{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:11px 14px}
+.lsr + .lsr{border-top:1px solid color-mix(in oklab,var(--line) 70%,transparent)}
+.lsr.sub{background:color-mix(in oklab,var(--bg2) 55%,transparent);padding:9px 14px}
+.lsdeck select{width:auto;min-width:132px}
+.lssearch{position:relative;flex:1;min-width:190px;max-width:360px}
+.lssearch input{padding-left:31px}
+.lssearch svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--txt3)}
+
+.lsmode{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--bg2)}
+.lsmode button{
+  border:0;background:transparent;color:var(--txt2);cursor:pointer;
+  padding:7px 12px;font-family:var(--disp);font-size:12px;font-weight:600;transition:.15s;
+  display:flex;align-items:center;gap:6px;
+}
+.lsmode button svg{width:13px;height:13px}
+.lsmode button:hover{color:var(--txt);background:var(--surface2)}
+.lsmode button.on{background:linear-gradient(135deg,var(--dom),var(--cyan));color:#04141A}
+
+.lsslide{display:flex;align-items:center;gap:8px;min-width:158px}
+.lsslide label{font-size:11px;color:var(--txt3);white-space:nowrap}
+.lsslide input[type=range]{width:82px}
+.lsslide b{font-family:var(--mono);font-size:11px;color:var(--cyan);min-width:26px;text-align:right}
+
+.lstog{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:20px;
+  border:1px solid var(--line);background:var(--bg2);cursor:pointer;user-select:none;
+  font-size:11.5px;color:var(--txt2);transition:.15s;white-space:nowrap;
+}
+.lstog:hover{border-color:var(--line3);color:var(--txt)}
+.lstog i{width:26px;height:15px;border-radius:9px;background:var(--line);position:relative;transition:.2s;flex-shrink:0}
+.lstog i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--txt3);transition:.2s}
+.lstog.on{border-color:color-mix(in oklab,var(--cyan) 45%,transparent);color:var(--txt)}
+.lstog.on i{background:linear-gradient(90deg,var(--dom),var(--cyan))}
+.lstog.on i::after{left:13px;background:#fff}
+
+.lsstat{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lsstat span{
+  font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:6px;
+  border:1px solid var(--line);color:var(--txt3);background:var(--bg2);
+}
+.lsstat span b{color:var(--txt)}
+.lsstat span.err{border-color:color-mix(in oklab,var(--red) 55%,transparent);color:var(--red)}
+.lsstat span.err b{color:var(--red)}
+
+.lsbulk{
+  display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px 14px;
+  border-top:1px solid var(--line2);
+  background:linear-gradient(90deg,color-mix(in oklab,var(--dom) 32%,transparent),transparent);
+  animation:enter .22s;
+}
+.lsbulk select{width:auto;min-width:168px}
+
+.lsviews{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* ================= КАРТОЧКИ ================= */
+.lsgrid{display:grid;gap:14px;grid-template-columns:repeat(var(--lsc,2),minmax(0,1fr))}
+@media(max-width:1180px){.lsgrid{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
+
+.lscard{
+  background:linear-gradient(165deg,var(--surface),var(--bg2));
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+}
+.lscard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc,var(--cyan));opacity:.85}
+.lscard.hid{display:none}
+.lscard-h{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 15px;border-bottom:1px solid var(--line)}
+.lscard-h b{font-family:var(--mono);font-size:12.5px;color:var(--acc,var(--cyan));letter-spacing:-.2px}
+.lsswatch{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;padding:0;flex-shrink:0;
+  border:1px solid var(--line2);border-radius:5px;background:var(--acc,var(--cyan));cursor:pointer;
+}
+.lsswatch::-webkit-color-swatch-wrapper{padding:1px}
+.lsswatch::-webkit-color-swatch{border:0;border-radius:3px}
+.lsswatch::-moz-color-swatch{border:0;border-radius:3px}
+.lsswatch:hover{border-color:var(--cyan);transform:scale(1.12)}
+.lscard-d{
+  padding:8px 13px 8px 15px;font-size:11.3px;color:var(--txt2);line-height:1.45;
+  border-bottom:1px solid color-mix(in oklab,var(--line) 60%,transparent);
+}
+.lsrows{padding:7px 10px 7px 13px;display:flex;flex-direction:column;gap:4px;max-height:var(--lsmax,420px);overflow-y:auto}
+.lscard-f{padding:8px 12px 9px 15px;border-top:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.lscard-f input{flex:1;min-width:0}
+.lscard-f input.lsqn{max-width:130px}
+
+.lsrow{
+  display:flex;align-items:center;gap:6px;padding:calc(4px * var(--lsd,1)) 6px;
+  border-radius:8px;background:var(--bg2);border:1px solid transparent;transition:background .13s,border-color .13s;
+}
+.lsrow:hover{border-color:var(--line2)}
+.lsrow.sel{background:color-mix(in oklab,var(--dom) 22%,var(--bg2));border-color:color-mix(in oklab,var(--cyan) 40%,transparent)}
+.lsrow.auto{background:color-mix(in oklab,var(--dom) 11%,var(--bg2))}
+.lsrow.bad{border-color:color-mix(in oklab,var(--red) 60%,transparent);background:color-mix(in oklab,var(--red) 9%,var(--bg2))}
+.lsrow.drag{opacity:.35}
+.lsrow.over{box-shadow:inset 0 2px 0 var(--cyan)}
+.lsrow.flash{animation:lsflash .9s ease-out}
+@keyframes lsflash{0%{background:color-mix(in oklab,var(--lime) 32%,var(--bg2))}100%{background:var(--bg2)}}
+.lsrow.shake{animation:lsshake .32s}
+@keyframes lsshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.lshandle{cursor:grab;color:var(--txt4);font-family:var(--mono);letter-spacing:-2px;width:14px;flex-shrink:0;text-align:center}
+.lshandle:hover{color:var(--cyan)}
+.lshandle.off{cursor:default;opacity:.22}
+
+.lsin{
+  background:transparent;border:1px solid transparent;border-radius:6px;
+  padding:4px 7px;color:var(--txt);font-size:11.8px;min-width:0;transition:.14s;
+}
+.lsin:hover{background:var(--surface2);border-color:var(--line)}
+.lsin:focus{background:var(--surface2);border-color:var(--cyan);box-shadow:0 0 0 2px color-mix(in oklab,var(--cyan) 16%,transparent)}
+.lsin.v{font-family:var(--mono);color:var(--warm);flex:0 0 148px}
+.lsin.n{flex:1;color:var(--txt2);font-family:var(--disp)}
+.lsin.n::placeholder{color:var(--txt4)}
+.lsin.invalid{border-color:var(--red);color:var(--red)}
+.lsin:disabled{color:var(--txt3);cursor:default}
+.lsin:disabled:hover{background:transparent;border-color:transparent}
+
+.lsrow .bdg{flex-shrink:0}
+.lsacts{display:flex;gap:2px;flex-shrink:0;margin-left:auto}
+.lsicon{
+  width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:var(--txt4);
+  cursor:pointer;display:grid;place-items:center;transition:.14s;font-family:var(--mono);font-size:12px;
+}
+.lsicon svg{width:13px;height:13px}
+.lsicon:hover{background:var(--surface2);color:var(--cyan)}
+.lsicon.d:hover{background:color-mix(in oklab,var(--red) 20%,transparent);color:var(--red)}
+.lsicon.pin:hover{background:color-mix(in oklab,var(--amber) 20%,transparent);color:var(--amber)}
+
+.lsempty{padding:14px 6px;font-size:11.5px;color:var(--txt4);text-align:center}
+.lsnote{padding:7px 13px 9px 15px;font-size:10.8px;color:var(--txt4);line-height:1.5}
+
+/* ================= ТАБЛИЦА ================= */
+.lstable input.lsin{width:100%}
+.lstable input.lsin.v{flex:none}
+.lstable td{padding:calc(5px * var(--lsd,1)) 9px}
+.lstable tr.sel{background:color-mix(in oklab,var(--dom) 20%,transparent)}
+.lstable tr.bad td{background:color-mix(in oklab,var(--red) 8%,transparent)}
+.lstable .lslist{font-family:var(--mono);font-size:11px;color:var(--acc,var(--cyan));white-space:nowrap}
+
+/* ================= ТЕКСТОВЫЙ РЕЖИМ ================= */
+.lstext{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.lstcard{
+  background:linear-gradient(165deg,var(--surface),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+}
+.lstcard textarea{
+  border:0;border-radius:0;background:var(--bg2);min-height:190px;resize:vertical;
+  font-size:11.8px;line-height:1.65;padding:11px 13px;
+}
+.lstcard textarea:focus{box-shadow:none;background:color-mix(in oklab,var(--surface2) 60%,var(--bg2))}
+.lstcard-f{display:flex;gap:7px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lsdirty{font-family:var(--mono);font-size:10.5px;color:var(--amber)}
+.lsok{font-family:var(--mono);font-size:10.5px;color:var(--lime)}
+
+/* ================= ПРОЧЕЕ ================= */
+.lserr{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:11px;margin-bottom:14px;
+  border:1px solid color-mix(in oklab,var(--red) 45%,var(--line));
+  background:color-mix(in oklab,var(--red) 8%,var(--bg2));font-size:12px;
+}
+.lserr .vi{width:18px;height:18px;border-radius:5px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:11px;flex-shrink:0}
+.lserr b{display:block;color:var(--txt);margin-bottom:2px}
+.lserr .mono{color:var(--txt2);font-size:11px}
+
+.lshow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.lshow .it{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px 13px}
+.lshow .it b{display:block;font-size:12.5px;color:var(--txt);margin-bottom:5px}
+.lshow .it p{font-size:11.5px;color:var(--txt2);line-height:1.55}
+
+@media(max-width:720px){
+  .lsdeck{position:static}
+  .lsin.v{flex:0 0 118px;font-size:11.2px}
+  .lsslide{min-width:132px}
+  .lsslide input[type=range]{width:62px}
+  .lsgrid{grid-template-columns:1fr}
+  .lscard-f input.lsqn{display:none}
+}

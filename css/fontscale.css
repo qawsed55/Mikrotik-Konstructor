@@ -1,0 +1,322 @@
+/* =====================================================================
+   КЕГЛЬ ИНТЕРФЕЙСА · добавочный слой.
+   Всё считается от --fs. Диаграммы (SVG-топология и Mermaid) не трогаем:
+   у них собственная геометрия и свой масштаб на вкладке «Схемы».
+   ===================================================================== */
+:root{ --fs:1; }
+
+/* ---------- управлялка в верхней строке ---------- */
+.fsc{
+  display:flex;align-items:center;gap:5px;flex:0 0 auto;
+  padding:3px 6px;border:1px solid var(--line2);border-radius:11px;
+  background:linear-gradient(160deg,var(--surface),var(--bg2));
+  transition:border-color .18s, box-shadow .18s;
+}
+.fsc:hover{border-color:var(--line3)}
+.fsc-ic{
+  display:grid;place-items:center;width:20px;height:20px;flex-shrink:0;
+  color:var(--cyan);font-family:var(--disp);font-weight:700;font-size:13px;line-height:1;
+}
+.fsc-b{
+  width:24px;height:24px;flex-shrink:0;border:1px solid var(--line);border-radius:7px;
+  background:var(--bg2);color:var(--txt2);cursor:pointer;
+  font-family:var(--disp);font-size:11.5px;font-weight:700;line-height:1;
+  display:grid;place-items:center;transition:.14s;padding:0;
+}
+.fsc-b:hover{border-color:var(--cyan);color:var(--cyan);background:var(--surface2)}
+.fsc-b:active{transform:scale(.9)}
+.fsc-b.rst{color:var(--txt4);font-size:13px}
+.fsc-b.rst:hover{color:var(--amber);border-color:var(--amber)}
+.fsc-r{
+  -webkit-appearance:none;appearance:none;width:88px;height:18px;background:transparent;cursor:pointer;flex:0 0 auto;
+}
+.fsc-r::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--dom),var(--cyan))}
+.fsc-r::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;margin-top:-4.5px;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 62%);border:1px solid var(--bg);
+  box-shadow:0 0 9px color-mix(in oklab,var(--cyan) 70%,transparent);transition:.12s;
+}
+.fsc-r:hover::-webkit-slider-thumb{transform:scale(1.18)}
+.fsc-r::-moz-range-track{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--dom),var(--cyan))}
+.fsc-r::-moz-range-thumb{width:12px;height:12px;border:1px solid var(--bg);border-radius:50%;background:var(--cyan)}
+.fsc-v{
+  font-family:var(--mono);font-size:10.5px;color:var(--cyan);font-weight:700;
+  min-width:38px;text-align:center;flex-shrink:0;
+}
+.fsc.hot{border-color:color-mix(in oklab,var(--amber) 55%,transparent);box-shadow:0 0 14px -6px color-mix(in oklab,var(--amber) 70%,transparent)}
+.fsc.hot .fsc-v{color:var(--amber)}
+.fsc.pulse{animation:fscPulse .5s ease-out}
+@keyframes fscPulse{
+  0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--cyan) 60%,transparent)}
+  100%{box-shadow:0 0 0 12px transparent}
+}
+
+/* место в шапке: имя проекта уступает место ползунку */
+.top .pname{max-width:min(330px,24vw)}
+@media(max-width:1240px){ .saved span{display:none} }
+@media(max-width:1060px){ .fsc-r{width:60px} .top .pname{max-width:170px} }
+@media(max-width:940px){ .fsc-r{display:none} }
+@media(max-width:820px){ .fsc-ic{display:none} .top .pname{max-width:120px} }
+@media(max-width:680px){
+  .top{gap:6px;padding:0 8px;overflow:visible}
+  .top-sp{display:none}
+  .saved{display:none}
+  .fsc-v{display:none}
+  .fsc{padding:3px 4px;gap:3px}
+  .top .pname{width:44px;min-width:44px;max-width:44px;transition:none}
+  .top .pname:focus{
+    position:absolute;left:8px;right:8px;width:auto;max-width:none;min-width:0;z-index:6;
+    background:var(--surface);border-color:var(--cyan);
+  }
+}
+
+/* ===================== БАЗА ===================== */
+body{font-size:calc(14px * var(--fs))}
+.fs11{font-size:calc(11px * var(--fs))}
+.fs12{font-size:calc(12px * var(--fs))}
+.fs13{font-size:calc(13px * var(--fs))}
+.note{font-size:calc(11.5px * var(--fs))}
+.pill{font-size:calc(11px * var(--fs))}
+.bdg{font-size:calc(10.5px * var(--fs))}
+.scrollhint{font-size:calc(10.5px * var(--fs))}
+.kv{font-size:calc(12px * var(--fs))}
+.kv dt{font-size:calc(11px * var(--fs))}
+.keybox{font-size:calc(11px * var(--fs))}
+.booterr h3{font-size:calc(17px * var(--fs))}
+.booterr pre{font-size:calc(11.5px * var(--fs))}
+
+/* ===================== КАРКАС ===================== */
+.brand-tx b{font-size:calc(15px * var(--fs))}
+.brand-tx span{font-size:calc(10px * var(--fs))}
+.pname{font-size:calc(13px * var(--fs))}
+.saved{font-size:calc(11px * var(--fs))}
+.tab{font-size:calc(12.5px * var(--fs))}
+.tab svg{width:calc(15px * var(--fs));height:calc(15px * var(--fs))}
+.tcount{font-size:calc(10px * var(--fs))}
+.rail-h b{font-size:calc(11px * var(--fs))}
+.rcard>h4{font-size:calc(11px * var(--fs))}
+.ctl-l label{font-size:calc(11.5px * var(--fs))}
+.ctl-v{font-size:calc(11.5px * var(--fs))}
+.step span{font-size:calc(12px * var(--fs))}
+.step button{font-size:calc(15px * var(--fs));width:calc(28px * var(--fs));height:calc(28px * var(--fs))}
+.sw span{font-size:calc(11.5px * var(--fs))}
+
+/* ===================== КОМПОНЕНТЫ ===================== */
+.btn{font-size:calc(12.5px * var(--fs))}
+.btn.sm{font-size:calc(11.5px * var(--fs))}
+.btn svg{width:calc(14px * var(--fs));height:calc(14px * var(--fs))}
+.btn.ic{width:calc(32px * var(--fs));height:calc(32px * var(--fs))}
+.card-h h3{font-size:calc(15px * var(--fs))}
+.card-h .sub{font-size:calc(11.5px * var(--fs))}
+.sect-h h2{font-size:calc(26px * var(--fs))}
+.sect-h h2 em{font-size:calc(12px * var(--fs))}
+.sect-h p{font-size:calc(13px * var(--fs))}
+.stat b{font-size:calc(25px * var(--fs))}
+.stat span{font-size:calc(10.5px * var(--fs))}
+.stat small{font-size:calc(11px * var(--fs))}
+table{font-size:calc(12.5px * var(--fs));min-width:calc(820px * var(--fs))}
+thead th{font-size:calc(10.5px * var(--fs))}
+thead th .ar{font-size:calc(9px * var(--fs))}
+.vchip{font-size:calc(11.5px * var(--fs))}
+select,input[type=text],input[type=number],textarea{font-size:calc(12.5px * var(--fs))}
+textarea{font-size:calc(12px * var(--fs))}
+.f label{font-size:calc(11px * var(--fs))}
+.f .hint{font-size:calc(10.5px * var(--fs))}
+.lcard-h b{font-size:calc(12.5px * var(--fs))}
+.lcard-d{font-size:calc(11.5px * var(--fs))}
+.le{font-size:calc(11.5px * var(--fs))}
+.file{font-size:calc(11.5px * var(--fs))}
+.file .fs{font-size:calc(10px * var(--fs))}
+.codebox pre{font-size:calc(11.6px * var(--fs))}
+.codebox .ln{width:calc(38px * var(--fs))}
+.drawer-h h3{font-size:calc(17px * var(--fs))}
+.drawer-h .sub{font-size:calc(11.5px * var(--fs))}
+.toast{font-size:calc(12.5px * var(--fs))}
+.ttip{font-size:calc(11.5px * var(--fs))}
+.ttip b{font-size:calc(12px * var(--fs))}
+.ttip .mono{font-size:calc(10.5px * var(--fs))}
+.lgi{font-size:calc(11px * var(--fs))}
+.mm-status{font-size:calc(11px * var(--fs))}
+.mx table{font-size:calc(11px * var(--fs));min-width:calc(780px * var(--fs))}
+.mx th{font-size:calc(9.5px * var(--fs))}
+.mx td.rowh{font-size:calc(11px * var(--fs))}
+.mx td{height:calc(40px * var(--fs));min-width:calc(62px * var(--fs))}
+.cell{font-size:calc(9.5px * var(--fs));height:calc(40px * var(--fs))}
+.cell small{font-size:calc(8px * var(--fs))}
+.qname{font-size:calc(12.5px * var(--fs))}
+.qval{font-size:calc(11.5px * var(--fs))}
+.simseg{font-size:calc(10px * var(--fs))}
+.docs{font-size:calc(13.5px * var(--fs))}
+.docs h1{font-size:calc(24px * var(--fs))}
+.docs h2{font-size:calc(18px * var(--fs))}
+.docs h3{font-size:calc(14.5px * var(--fs))}
+.docs code{font-size:calc(12px * var(--fs))}
+.docs table{font-size:calc(12px * var(--fs))}
+.vitem{font-size:calc(12px * var(--fs))}
+.vitem .vi{font-size:calc(11px * var(--fs));width:calc(18px * var(--fs));height:calc(18px * var(--fs))}
+.vitem .vt b{font-size:calc(12.5px * var(--fs))}
+
+/* ===================== СХЕМЫ (панели, не полотно) ===================== */
+.dgzoom button{font-size:calc(15px * var(--fs));width:calc(30px * var(--fs))}
+.dgzoom .val{font-size:calc(11.5px * var(--fs));min-width:calc(66px * var(--fs))}
+.dghud span{font-size:calc(10.5px * var(--fs))}
+.dghint{font-size:calc(11.5px * var(--fs))}
+.dghint kbd{font-size:calc(10px * var(--fs))}
+.dgmini .lbl{font-size:calc(9px * var(--fs))}
+.dgsrc-h b{font-size:calc(11px * var(--fs))}
+.dgsrc pre{font-size:calc(11.4px * var(--fs))}
+.dgchip{font-size:calc(12px * var(--fs))}
+.dgchip svg{width:calc(14px * var(--fs));height:calc(14px * var(--fs))}
+.dgcolor label{font-size:calc(10px * var(--fs))}
+.dgbadge{font-size:calc(10.5px * var(--fs))}
+.dgread .it b{font-size:calc(12.5px * var(--fs))}
+.dgread .it p{font-size:calc(11.5px * var(--fs))}
+.dgkey{font-size:calc(11.5px * var(--fs))}
+.dgrail .ctl-l label{font-size:calc(11px * var(--fs))}
+.dgli div{font-size:calc(10.5px * var(--fs))}
+
+/* ===================== СПИСКИ ===================== */
+.lsmode button{font-size:calc(12px * var(--fs))}
+.lsmode button svg{width:calc(13px * var(--fs));height:calc(13px * var(--fs))}
+.lsslide label{font-size:calc(11px * var(--fs))}
+.lsslide b{font-size:calc(11px * var(--fs))}
+.lstog{font-size:calc(11.5px * var(--fs))}
+.lsstat span{font-size:calc(10.5px * var(--fs))}
+.lscard-d{font-size:calc(11.3px * var(--fs))}
+.lsin{font-size:calc(11.8px * var(--fs))}
+.lsicon{width:calc(24px * var(--fs));height:calc(24px * var(--fs));font-size:calc(12px * var(--fs))}
+.lsicon svg{width:calc(13px * var(--fs));height:calc(13px * var(--fs))}
+.lsempty{font-size:calc(11.5px * var(--fs))}
+.lsnote{font-size:calc(10.8px * var(--fs))}
+.lstable .lslist{font-size:calc(11px * var(--fs))}
+.lsdirty,.lsok{font-size:calc(10.5px * var(--fs))}
+.lserr{font-size:calc(12px * var(--fs))}
+.lshow .it b{font-size:calc(12.5px * var(--fs))}
+.lshow .it p{font-size:calc(11.5px * var(--fs))}
+.lsswatch{width:calc(16px * var(--fs));height:calc(16px * var(--fs))}
+
+/* ===================== ЗАЩИТА ===================== */
+.secslide label{font-size:calc(11px * var(--fs))}
+.secslide b{font-size:calc(11px * var(--fs))}
+.sectog{font-size:calc(11.5px * var(--fs))}
+.sectog.master{font-size:calc(12.5px * var(--fs))}
+.secstat span{font-size:calc(10.5px * var(--fs))}
+.seclayer-h b{font-size:calc(13px * var(--fs))}
+.seclayer-h .num{font-size:calc(10px * var(--fs))}
+.seclayer-d{font-size:calc(11.5px * var(--fs))}
+.seclayer-f{font-size:calc(10.5px * var(--fs))}
+.secsurf table{min-width:calc(660px * var(--fs))}
+.secsurf .risk{font-size:calc(11.3px * var(--fs))}
+.secchip{font-size:calc(10.5px * var(--fs))}
+.secwlrow input{font-size:calc(11.8px * var(--fs))}
+.secwlrow input.v{flex-basis:calc(152px * var(--fs))}
+.seccheck .it b{font-size:calc(12.3px * var(--fs))}
+.seccheck .it p{font-size:calc(11.4px * var(--fs))}
+.seccheck code{font-size:calc(11px * var(--fs))}
+.secwarn{font-size:calc(12px * var(--fs))}
+.secwarn .vi{font-size:calc(11px * var(--fs));width:calc(18px * var(--fs));height:calc(18px * var(--fs))}
+
+/* ===================== УСТРОЙСТВА ===================== */
+.dvadd{font-size:calc(23px * var(--fs));width:calc(38px * var(--fs));height:calc(38px * var(--fs))}
+.dvdeck select{font-size:calc(12px * var(--fs));height:calc(30px * var(--fs));min-width:calc(112px * var(--fs))}
+.dvdeck .btn.sm{height:calc(30px * var(--fs))}
+.dvsearch input{font-size:calc(12.5px * var(--fs));height:calc(30px * var(--fs))}
+.dvsearch .ic{width:calc(13px * var(--fs));height:calc(13px * var(--fs))}
+.dvsearch .cl{width:calc(18px * var(--fs));height:calc(18px * var(--fs))}
+.dvdir{font-size:calc(13px * var(--fs));height:calc(30px * var(--fs));width:calc(28px * var(--fs))}
+.dvdup{font-size:calc(12px * var(--fs));height:calc(30px * var(--fs))}
+.dvdup svg{width:calc(13px * var(--fs));height:calc(13px * var(--fs))}
+.dvdup em{font-size:calc(10.5px * var(--fs))}
+.dvsep{height:calc(22px * var(--fs))}
+.hlabel{font-size:calc(10px * var(--fs))}
+.hcell{min-height:calc(31px * var(--fs))}
+.hbtn{width:calc(19px * var(--fs));height:calc(19px * var(--fs))}
+.hbtn svg{width:calc(11px * var(--fs));height:calc(11px * var(--fs))}
+.din{font-size:calc(11.8px * var(--fs));height:calc(24px * var(--fs))}
+.din.m{font-size:calc(11.4px * var(--fs))}
+.dvgrip{font-size:calc(12px * var(--fs));width:calc(14px * var(--fs))}
+.portchip{font-size:calc(9px * var(--fs));max-width:calc(72px * var(--fs))}
+.dupb{font-size:calc(9px * var(--fs));height:calc(16px * var(--fs));line-height:calc(14px * var(--fs))}
+.macb{font-size:calc(8.5px * var(--fs));height:calc(16px * var(--fs));line-height:calc(14px * var(--fs))}
+.dvtable .bdg{font-size:calc(9.5px * var(--fs))}
+.dvrowbtn{font-size:calc(11px * var(--fs));width:calc(21px * var(--fs));height:calc(21px * var(--fs))}
+.dvfoot{font-size:calc(10.2px * var(--fs))}
+.dvbulk .cnt{font-size:calc(12px * var(--fs))}
+.dvbulk select{font-size:calc(11.8px * var(--fs));height:calc(28px * var(--fs));min-width:calc(132px * var(--fs))}
+.dvbulk .btn.sm{height:calc(28px * var(--fs))}
+.dvtable table{min-width:calc(1150px * var(--fs))}
+.dvtable select.tiersel{font-size:calc(11.4px * var(--fs));height:calc(24px * var(--fs));min-width:calc(88px * var(--fs))}
+.dvtable td.c-name{min-width:calc(166px * var(--fs))}
+.dvtable td.c-ip{min-width:calc(130px * var(--fs))}
+.dvtable td.c-mac{min-width:calc(150px * var(--fs))}
+.dvtable td.c-role{min-width:calc(148px * var(--fs))}
+.dvtable td.c-type{min-width:calc(150px * var(--fs))}
+.dvtable td.c-seg{min-width:calc(80px * var(--fs))}
+.dvtable td.c-dhcp{min-width:calc(72px * var(--fs))}
+.dvtable td.c-inet{min-width:calc(68px * var(--fs))}
+.dvtable td.c-tier{min-width:calc(78px * var(--fs))}
+.dvtable td.c-cap{min-width:calc(52px * var(--fs))}
+.dvtable td.c-note{max-width:calc(220px * var(--fs))}
+.dvinner{padding-bottom:calc(80px * var(--fs))}
+.dvscroll{max-height:calc(100vh - var(--nav) - 132px * var(--fs))}
+.dvpop{width:calc(288px * var(--fs))}
+.dvpop h5{font-size:calc(10px * var(--fs))}
+.dvpop input{font-size:calc(12px * var(--fs));height:calc(30px * var(--fs))}
+.dvpop .hint{font-size:calc(10.2px * var(--fs))}
+.dvpop .val{font-size:calc(10.5px * var(--fs))}
+.dvpop .val em{font-size:calc(9px * var(--fs))}
+.dvpop .sub{font-size:calc(9.5px * var(--fs))}
+.dvpop .mgrow input{font-size:calc(11.6px * var(--fs));height:calc(27px * var(--fs))}
+.dvpop .mgrow .n{font-size:calc(9.5px * var(--fs));width:calc(22px * var(--fs))}
+.dvdraw input,.dvdraw select,.dvdraw textarea{font-size:calc(12.5px * var(--fs))}
+.dvdraw input,.dvdraw select{height:calc(34px * var(--fs))}
+.dvdraw .macfield{font-size:calc(12.5px * var(--fs))!important;height:calc(34px * var(--fs))!important;max-width:calc(224px * var(--fs))}
+.dvtype input{font-size:calc(12.2px * var(--fs));height:calc(26px * var(--fs))}
+.dvtype .cnt{font-size:calc(10px * var(--fs))}
+
+/* ===================== PI-HOLE ===================== */
+.phdeck select{font-size:calc(12px * var(--fs));height:calc(30px * var(--fs));min-width:calc(130px * var(--fs))}
+.phdeck input[type=text]{font-size:calc(12.3px * var(--fs));height:calc(30px * var(--fs))}
+.phdeck .btn.sm{height:calc(30px * var(--fs))}
+.phsep{height:calc(22px * var(--fs))}
+.phstat span{font-size:calc(10.5px * var(--fs))}
+.phbulk .cnt{font-size:calc(12px * var(--fs))}
+.phstep .n{width:calc(26px * var(--fs));height:calc(26px * var(--fs));font-size:calc(13px * var(--fs))}
+.phstep b{font-size:calc(13px * var(--fs))}
+.phstep p{font-size:calc(11.8px * var(--fs))}
+.phstep code{font-size:calc(10.8px * var(--fs))}
+.phgroup b{font-size:calc(12.4px * var(--fs))}
+.phgroup .gd{font-size:calc(10.6px * var(--fs))}
+.phgroup .gid{font-size:calc(9.5px * var(--fs))}
+.phgroup .src{font-size:calc(9px * var(--fs))}
+.phgrow input{font-size:calc(12px * var(--fs));height:calc(28px * var(--fs))}
+.phgrow .n{font-size:calc(10px * var(--fs))}
+.phgrow .src{font-size:calc(9px * var(--fs))}
+.phgtog{font-size:calc(10px * var(--fs))}
+.phgbox span{font-size:calc(12.2px * var(--fs))}
+.phgbox em{font-size:calc(9.5px * var(--fs))}
+.phtable table{min-width:calc(1080px * var(--fs))}
+.phtable td.c-phname{min-width:calc(180px * var(--fs))}
+.phtable td.c-phmac{min-width:calc(150px * var(--fs))}
+.phtable td.c-phgrp{min-width:calc(180px * var(--fs))}
+.phtable td.c-phtgt{min-width:calc(230px * var(--fs))}
+.phchip{font-size:calc(10.5px * var(--fs))}
+.phident button{font-size:calc(10.2px * var(--fs))}
+.phrowstate{font-size:calc(9.5px * var(--fs))}
+.phwarn{font-size:calc(9px * var(--fs))}
+.phop{font-size:calc(11.6px * var(--fs))}
+.phop .k{font-size:calc(9.2px * var(--fs))}
+.phop .gg{font-size:calc(10.2px * var(--fs))}
+.wfap b{font-size:calc(12.5px * var(--fs))}
+
+/* ===================== БАЛУНЫ ===================== */
+.gtip{width:calc(322px * var(--fs))}
+.gtip-h b{font-size:calc(13px * var(--fs))}
+.gtip-kind{font-size:calc(9px * var(--fs))}
+.gtip-d{font-size:calc(11.6px * var(--fs))}
+.gtip-row dt{font-size:calc(9.6px * var(--fs));flex-basis:calc(92px * var(--fs))}
+.gtip-row dd{font-size:calc(11.2px * var(--fs))}
+.gtip-note{font-size:calc(10.6px * var(--fs))}
+
+/* SVG-топология и Mermaid сознательно не масштабируются:
+   их подписи живут в системе координат полотна. */
